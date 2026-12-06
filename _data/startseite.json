@@ -1,0 +1,45 @@
+{
+  "hero": {
+    "adresse": "Härtelstraße 27, 04107 Leipzig",
+    "hinweis": "Jetzt geöffnet – wir freuen uns auf euch"
+  },
+  "ueber_uns": {
+    "text": "<p>Hallo, wir sind Katja und Hannah – Mutter und Tochter.</p><p>Zusammen haben wir uns gerade auf eine neue Reise in unserem Leben begeben. Wir möchten für Kinder, aber auch für Erwachsene, ein Ort sein, an dem es Spielzeug gibt, das der Fantasie keine Grenzen setzt.</p><p>Ich, Katja, habe den kleinen Spielzeugladen, die „Spielerei\", im Januar 2026 übernommen. Als Mama von vier Kindern hatte ich schon immer große Freude an schönem Spielzeug, das aus guten Materialien besteht, langlebig und nachhaltig ist und unter fairen Bedingungen hergestellt wird. Deshalb versuchen wir, Produkte zu finden, die größtenteils in Europa – in kleinen Manufakturen und traditionellen Werkstätten – hergestellt werden.</p><p>Es geht darum, sich eine kleine Welt zu erschaffen, wo man spielen, träumen, bauen und glücklich sein kann.</p><p>Wir freuen uns auf Euch.</p>",
+    "unterschrift": "Eure Katja & Hannah"
+  },
+  "news": [
+    {
+      "bild": "/assets/img/news.png",
+      "kategorie": "Nadelfilz-Kurse mit Filzfuchs in der Spielerei",
+      "titel": "Tiere filzen",
+      "text": "<p>Ihr wolltet schon immer mal ein eigenes Filztier gestalten? Ab September laden wir gemeinsam mit Filzfuchs zu einer Reihe von Filzkursen ein, bei denen ihr die Grundlagen der Nadelfilztechnik und des Plastizierens von Schafwolle lernt.</p><p><strong>In der Spielerei</strong> (Härtelstr. 27, 04107 Leipzig):<br>15.09.26, 18.30–22.00 Uhr – Tiere filzen<br>05.10.26, 18.30–22.00 Uhr – Tiere filzen</p><p><strong>Weitere Termine</strong> (Zschochersche Str. 71, 04229 Leipzig):<br>10.10.26, 09.00–16.00 Uhr – Waldtiere filzen<br>07.11.26, 09.00–16.00 Uhr – Tannenbaumanhänger filzen</p><p>Plus Online-Seminar am 26.09.26, 09.00–13.00 Uhr: „Vögel filzen\".</p><p>Mehr Infos unter <a href=\"http://www.filzfuchs.com\" target=\"_blank\" rel=\"noopener\">www.filzfuchs.com</a>, Anmeldung unter <a href=\"mailto:filzfuchs@posteo.de\">filzfuchs@posteo.de</a>.</p>"
+    }
+  ],
+  "team": [
+    { "name": "Katja", "rolle": "Gründerin", "bild": "/assets/img/katja.png" },
+    { "name": "Hannah", "rolle": "Beratung & Design", "bild": "/assets/img/hannah.png" }
+  ],
+  "inspiration": [
+    "/assets/img/insta/01.webp", "/assets/img/insta/02.webp", "/assets/img/insta/03.webp",
+    "/assets/img/insta/04.webp", "/assets/img/insta/05.webp", "/assets/img/insta/06.webp",
+    "/assets/img/insta/07.webp", "/assets/img/insta/08.webp", "/assets/img/insta/09.webp",
+    "/assets/img/insta/10.webp", "/assets/img/insta/11.webp", "/assets/img/insta/12.webp",
+    "/assets/img/insta/13.webp", "/assets/img/insta/14.webp", "/assets/img/insta/15.webp",
+    "/assets/img/insta/16.webp", "/assets/img/insta/17.webp", "/assets/img/insta/18.webp",
+    "/assets/img/insta/19.webp", "/assets/img/insta/20.webp", "/assets/img/insta/21.webp",
+    "/assets/img/insta/22.webp", "/assets/img/insta/23.webp", "/assets/img/insta/24.webp",
+    "/assets/img/insta/25.webp", "/assets/img/insta/26.webp"
+  ],
+  "kontakt": {
+    "strasse": "Härtelstraße 27",
+    "ort": "04107 Leipzig",
+    "telefon": "+49 341 24744410",
+    "email": "post@spielerei-leipzig.de",
+    "instagram": "spielereileipzig"
+  },
+  "oeffnungszeiten": [
+    { "tage": "Mo – Fr", "zeit": "10:00 – 18:00" },
+    { "tage": "Samstag", "zeit": "10:00 – 16:00" },
+    { "tage": "Sonntag", "zeit": "Geschlossen" }
+  ]
+}

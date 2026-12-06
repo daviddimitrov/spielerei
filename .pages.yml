@@ -1,0 +1,109 @@
+media:
+  input: assets/img
+  output: /assets/img
+
+content:
+  - name: startseite
+    label: Startseite
+    type: file
+    path: _data/startseite.json
+    format: json
+    fields:
+      - name: hero
+        label: Titelbild-Bereich
+        type: object
+        fields:
+          - name: adresse
+            label: Adresse
+            type: string
+          - name: hinweis
+            label: Hinweis (fett, darf leer sein)
+            type: string
+
+      - name: ueber_uns
+        label: Über uns
+        type: object
+        fields:
+          - name: text
+            label: Text
+            type: rich-text
+            options:
+              format: html
+              switcher: false
+          - name: unterschrift
+            label: Unterschrift
+            type: string
+
+      - name: news
+        label: Neuigkeiten
+        type: object
+        list: true
+        fields:
+          - name: bild
+            label: Bild
+            type: image
+          - name: kategorie
+            label: Kleine Überschrift
+            type: string
+          - name: titel
+            label: Titel
+            type: string
+          - name: text
+            label: Text
+            type: rich-text
+            options:
+              format: html
+              switcher: false
+
+      - name: team
+        label: Team
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: rolle
+            label: Rolle
+            type: string
+          - name: bild
+            label: Foto
+            type: image
+
+      - name: inspiration
+        label: Inspiration (Fotos)
+        type: image
+        list: true
+
+      - name: kontakt
+        label: Kontakt
+        type: object
+        fields:
+          - name: strasse
+            label: Straße
+            type: string
+          - name: ort
+            label: PLZ und Ort
+            type: string
+          - name: telefon
+            label: Telefon
+            type: string
+          - name: email
+            label: E-Mail
+            type: string
+          - name: instagram
+            label: Instagram-Name
+            type: string
+
+      - name: oeffnungszeiten
+        label: Öffnungszeiten
+        description: Bei geschlossenen Tagen einfach "Geschlossen" eintragen.
+        type: object
+        list: true
+        fields:
+          - name: tage
+            label: Tage
+            type: string
+          - name: zeit
+            label: Uhrzeit
+            type: string

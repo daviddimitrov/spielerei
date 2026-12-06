@@ -68,6 +68,8 @@
         /* ── ABOUT ── */
         #about { background: var(--cream); }
         #about p { font-size: 1.02rem; line-height: 1.9; font-weight: 300; color: #555; max-width: 620px; margin: 0 auto; }
+        #about p + p { margin-top: 1.9em; }
+        #about p.signature { margin-top: 0; }
 
         /* ── NEWS ── */
         #news { background: white; }
@@ -75,6 +77,9 @@
         .news-card:hover { transform: translateY(-6px); box-shadow: 0 32px 80px rgba(0,0,0,0.1); }
         .news-card-body { padding: 36px; }
         .news-img { width: 100%; height: auto; object-fit: cover; object-position: center; display: block; }
+        .news-text { line-height: 1.8; font-weight: 300; margin-top: 16px; margin-bottom: 1rem; }
+        .news-text p { margin: 0 0 1.8em; }
+        .news-text p:last-child { margin-bottom: 0; }
         .news-tag { display: inline-block; background: var(--accent-soft); color: var(--accent); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 16px; font-weight: 500; }
 
         /* ── TEAM ── */
@@ -194,8 +199,8 @@
         <div class="container">
             <h1>Spielerei</h1>
             <p class="hero-sub">
-                Härtelstraße 27, 04107 Leipzig<br>
-                <strong style="font-weight:500;">Jetzt geöffnet – wir freuen uns auf euch</strong>
+                {{ startseite.hero.adresse }}{% if startseite.hero.hinweis %}<br>
+                <strong style="font-weight:500;">{{ startseite.hero.hinweis }}</strong>{% endif %}
             </p>
             <a href="#about" class="btn-accent btn-hero">Mehr erfahren</a>
         </div>
@@ -206,16 +211,10 @@
         <div class="container text-center">
             <h2 class="section-title reveal">Über uns</h2>
             <div class="title-line reveal delay-1"></div>
-            <p class="reveal delay-2">
-                Hallo, wir sind Katja und Hannah – Mutter und Tochter.<br><br>
-                Zusammen haben wir uns gerade auf eine neue Reise in unserem Leben begeben. Wir möchten für Kinder, aber auch für Erwachsene, ein Ort sein, an dem es Spielzeug gibt, das der Fantasie keine Grenzen setzt.<br><br>
-                Ich, Katja, habe den kleinen Spielzeugladen, die „Spielerei", im Januar 2026 übernommen.
-                Als Mama von vier Kindern hatte ich schon immer große Freude an schönem Spielzeug, das aus guten Materialien besteht, langlebig und nachhaltig ist und unter fairen Bedingungen hergestellt wird.
-                Deshalb versuchen wir, Produkte zu finden, die größtenteils in Europa – in kleinen Manufakturen und traditionellen Werkstätten – hergestellt werden.<br><br>
-                Es geht darum, sich eine kleine Welt zu erschaffen, wo man spielen, träumen, bauen und glücklich sein kann.<br><br>
-                Wir freuen uns auf Euch.<br>
-                <em style="font-family:'Playfair Display',serif; font-size:1.1rem;">Eure Katja &amp; Hannah</em>
-            </p>
+            <div class="about-text reveal delay-2">
+                {{ startseite.ueber_uns.text | safe }}
+                {% if startseite.ueber_uns.unterschrift %}<p class="signature"><em style="font-family:'Playfair Display',serif; font-size:1.1rem;">{{ startseite.ueber_uns.unterschrift }}</em></p>{% endif %}
+            </div>
         </div>
     </section>
 
@@ -224,28 +223,20 @@
         <div class="container text-center">
             <h2 class="section-title reveal">Neuigkeiten</h2>
             <div class="title-line reveal delay-1"></div>
-            <div class="row justify-content-center">
+            {% for item in startseite.news %}
+            <div class="row justify-content-center{% if not loop.first %} mt-5{% endif %}">
                 <div class="col-md-8 reveal delay-2">
                     <div class="news-card">
-                        <img src="./assets/img/news.png" class="news-img" alt="Tiere filzen">
+                        {% if item.bild %}<img src="{{ item.bild }}" class="news-img" alt="{{ item.titel }}">{% endif %}
                         <div class="news-card-body text-start">
-                            <span class="news-tag">Nadelfilz-Kurse mit Filzfuchs in der Spielerei</span>
-                            <h4 style="margin-bottom:12px;">Tiere filzen</h4>
-                            <p class="text-muted" style="line-height:1.8; font-weight:300;">
-                                Ihr wolltet schon immer mal ein eigenes Filztier gestalten? Ab September laden wir gemeinsam mit Filzfuchs zu einer Reihe von Filzkursen ein, bei denen ihr die Grundlagen der Nadelfilztechnik und des Plastizierens von Schafwolle lernt.<br><br>
-                                <b>In der Spielerei</b> (Härtelstr. 27, 04107 Leipzig):<br>
-                                15.09.26, 18.30–22.00 Uhr – Tiere filzen<br>
-                                05.10.26, 18.30–22.00 Uhr – Tiere filzen<br><br>
-                                <b>Weitere Termine</b> (Zschochersche Str. 71, 04229 Leipzig):<br>
-                                10.10.26, 09.00–16.00 Uhr – Waldtiere filzen<br>
-                                07.11.26, 09.00–16.00 Uhr – Tannenbaumanhänger filzen<br><br>
-                                Plus Online-Seminar am 26.09.26, 09.00–13.00 Uhr: „Vögel filzen".<br><br>
-                                Mehr Infos unter <a href="http://www.filzfuchs.com" target="_blank" rel="noopener">www.filzfuchs.com</a>, Anmeldung unter <a href="mailto:filzfuchs@posteo.de">filzfuchs@posteo.de</a>.
-                            </p>
+                            {% if item.kategorie %}<span class="news-tag">{{ item.kategorie }}</span>{% endif %}
+                            <h4 style="margin-bottom:12px;">{{ item.titel }}</h4>
+                            <div class="news-text text-muted">{{ item.text | safe }}</div>
                         </div>
                     </div>
                 </div>
             </div>
+            {% endfor %}
         </div>
     </section>
 
@@ -255,24 +246,17 @@
             <h2 class="section-title reveal">Unser Team</h2>
             <div class="title-line reveal delay-1"></div>
             <div class="row g-5 justify-content-center mt-2">
-                <div class="col-md-4 reveal-left delay-2">
+                {% for person in startseite.team %}
+                <div class="col-md-4 {{ 'reveal-left delay-2' if loop.index0 % 2 == 0 else 'reveal-right delay-3' }}">
                     <div class="team-card">
                         <div class="team-img-wrap">
-                            <img src="assets/img/katja.png" class="team-img" alt="Katja">
+                            <img src="{{ person.bild }}" class="team-img" alt="{{ person.name }}">
                         </div>
-                        <h5 class="team-name">Katja</h5>
-                        <p class="team-role">Gründerin</p>
+                        <h5 class="team-name">{{ person.name }}</h5>
+                        <p class="team-role">{{ person.rolle }}</p>
                     </div>
                 </div>
-                <div class="col-md-4 reveal-right delay-3">
-                    <div class="team-card">
-                        <div class="team-img-wrap">
-                            <img src="assets/img/hannah.png" class="team-img" alt="Hannah">
-                        </div>
-                        <h5 class="team-name">Hannah</h5>
-                        <p class="team-role">Beratung &amp; Design</p>
-                    </div>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </section>
@@ -308,31 +292,25 @@
             <div class="contact-grid reveal delay-2">
                 <div>
                     <p class="contact-label">Adresse</p>
-                    <p>Härtelstraße 27<br>04107 Leipzig</p>
+                    <p>{{ startseite.kontakt.strasse }}<br>{{ startseite.kontakt.ort }}</p>
                 </div>
                 <div>
                     <p class="contact-label">Erreichbarkeit</p>
                     <p>
-                        <i class="bi bi-telephone me-2"></i><a href="tel:+4934124744410">+49 341 24744410</a><br>
-                        <i class="bi bi-at me-2"></i><a href="mailto:post@spielerei-leipzig.de">post@spielerei-leipzig.de</a><br>
-                        <i class="bi bi-instagram me-2"></i><a href="https://instagram.com/spielereileipzig" target="_blank">spielereileipzig</a>
+                        <i class="bi bi-telephone me-2"></i><a href="tel:{{ startseite.kontakt.telefon | replace(' ', '') }}">{{ startseite.kontakt.telefon }}</a><br>
+                        <i class="bi bi-at me-2"></i><a href="mailto:{{ startseite.kontakt.email }}">{{ startseite.kontakt.email }}</a><br>
+                        <i class="bi bi-instagram me-2"></i><a href="https://instagram.com/{{ startseite.kontakt.instagram }}" target="_blank">{{ startseite.kontakt.instagram }}</a>
                     </p>
                 </div>
             </div>
             <div class="hours-block reveal delay-3">
                 <p class="contact-label">Öffnungszeiten</p>
+                {% for zeile in startseite.oeffnungszeiten %}
                 <div class="hours-row">
-                    <span class="hours-day">Mo – Fr</span>
-                    <span class="hours-time">10:00 – 18:00</span>
+                    <span class="hours-day">{{ zeile.tage }}</span>
+                    <span class="hours-time{% if zeile.zeit | lower == 'geschlossen' %} closed{% endif %}">{{ zeile.zeit }}</span>
                 </div>
-                <div class="hours-row">
-                    <span class="hours-day">Samstag</span>
-                    <span class="hours-time">10:00 – 16:00</span>
-                </div>
-                <div class="hours-row">
-                    <span class="hours-day">Sonntag</span>
-                    <span class="hours-time closed">Geschlossen</span>
-                </div>
+                {% endfor %}
             </div>
         </div>
     </section>
@@ -363,14 +341,8 @@
         revealEls.forEach(el => revealObs.observe(el));
 
         // ── MASONRY + LIGHTBOX ──
-        // Neue Bilder hier einfach anhängen:
-        const PHOTOS = [
-            '01.webp', '02.webp', '03.webp', '04.webp', '05.webp', '06.webp',
-            '07.webp', '08.webp', '09.webp', '10.webp', '11.webp', '12.webp',
-            '13.webp', '14.webp', '15.webp', '16.webp', '17.webp', '18.webp',
-            '19.webp', '20.webp', '21.webp', '22.webp', '23.webp', '24.webp',
-            '25.webp', '26.webp'
-        ];
+        // Bilder kommen aus _data/startseite.json (im CMS: "Inspiration")
+        const PHOTOS = {{ startseite.inspiration | dump | safe }};
 
         // Fisher-Yates shuffle — neue Reihenfolge bei jedem Seitenaufruf
         for (let i = PHOTOS.length - 1; i > 0; i--) {
@@ -391,7 +363,7 @@
             if (!pending) { btn.classList.remove('loading'); return; }
 
             batch.forEach((file, i) => {
-                const src = 'assets/img/insta/' + file;
+                const src = file;
                 const item = document.createElement('div');
                 item.className = 'photo-item';
                 const img = document.createElement('img');
