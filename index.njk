@@ -90,6 +90,7 @@
         .team-img-wrap::before { content: ''; position: absolute; width: 160px; height: 160px; border-radius: 50%; border: 2px solid var(--accent); top: 8px; left: 8px; transition: top 0.4s, left 0.4s; }
         .team-card:hover .team-img { transform: translate(-4px, -4px); }
         .team-card:hover .team-img-wrap::before { top: 12px; left: 12px; }
+        .team-img-placeholder { display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); font-family: 'Playfair Display', serif; font-style: italic; font-size: 3.5rem; }
         .team-name { font-size: 1.3rem; margin-bottom: 4px; }
         .team-role { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 400; }
 
@@ -185,9 +186,9 @@
             <div class="collapse navbar-collapse" id="nav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link" href="#about">Über uns</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#inspiration">Inspiration</a></li>
+                    {% if startseite.news | length %}<li class="nav-item"><a class="nav-link" href="#news">News</a></li>{% endif %}
+                    {% if startseite.team | length %}<li class="nav-item"><a class="nav-link" href="#team">Team</a></li>{% endif %}
+                    {% if startseite.inspiration | length %}<li class="nav-item"><a class="nav-link" href="#inspiration">Inspiration</a></li>{% endif %}
                     <li class="nav-item"><a class="nav-link" href="#contact">Kontakt</a></li>
                 </ul>
             </div>
@@ -219,6 +220,7 @@
     </section>
 
     <!-- NEWS -->
+    {% if startseite.news | length %}
     <section id="news">
         <div class="container text-center">
             <h2 class="section-title reveal">Neuigkeiten</h2>
@@ -240,7 +242,10 @@
         </div>
     </section>
 
+    {% endif %}
+
     <!-- TEAM -->
+    {% if startseite.team | length %}
     <section id="team">
         <div class="container text-center">
             <h2 class="section-title reveal">Unser Team</h2>
@@ -250,7 +255,7 @@
                 <div class="col-md-4 {{ 'reveal-left delay-2' if loop.index0 % 2 == 0 else 'reveal-right delay-3' }}">
                     <div class="team-card">
                         <div class="team-img-wrap">
-                            <img src="{{ person.bild }}" class="team-img" alt="{{ person.name }}">
+                            {% if person.bild %}<img src="{{ person.bild }}" class="team-img" alt="{{ person.name }}">{% else %}<div class="team-img team-img-placeholder">{{ person.name | first }}</div>{% endif %}
                         </div>
                         <h5 class="team-name">{{ person.name }}</h5>
                         <p class="team-role">{{ person.rolle }}</p>
@@ -261,7 +266,10 @@
         </div>
     </section>
 
+    {% endif %}
+
     <!-- INSPIRATION -->
+    {% if startseite.inspiration | length %}
     <section id="inspiration">
         <div class="container text-center">
             <h2 class="section-title reveal">Inspiration</h2>
@@ -273,6 +281,8 @@
             </button>
         </div>
     </section>
+
+    {% endif %}
 
     <!-- LIGHTBOX -->
     <div class="lightbox" id="lightbox">
@@ -387,8 +397,11 @@
             }
         }
 
-        loadBatch();
-        btn.addEventListener('click', loadBatch);
+        if (grid && PHOTOS.length) {
+            loadBatch();
+            btn.addEventListener('click', loadBatch);
+            if (PHOTOS.length <= BATCH) btn.style.display = 'none';
+        }
 
         // ── LIGHTBOX ──
         const lightbox = document.getElementById('lightbox');

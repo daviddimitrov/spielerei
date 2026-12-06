@@ -42,6 +42,8 @@ content:
           - name: bild
             label: Bild
             type: image
+            options:
+              extensions: [jpg, jpeg, png, webp]
           - name: kategorie
             label: Kleine Überschrift
             type: string
@@ -69,10 +71,14 @@ content:
           - name: bild
             label: Foto
             type: image
+            options:
+              extensions: [jpg, jpeg, png, webp]
 
       - name: inspiration
         label: Inspiration (Fotos)
         type: image
+        options:
+          extensions: [jpg, jpeg, png, webp]
         list: true
 
       - name: kontakt
