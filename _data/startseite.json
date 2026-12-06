@@ -16,19 +16,44 @@
     }
   ],
   "team": [
-    { "name": "Katja", "rolle": "Gründerin", "bild": "/assets/img/katja.png" },
-    { "name": "Hannah", "rolle": "Beratung & Design", "bild": "/assets/img/hannah.png" }
+    {
+      "name": "Katja",
+      "rolle": "Gründerin",
+      "bild": "/assets/img/katja.png"
+    },
+    {
+      "name": "Hannah",
+      "rolle": "Beratung & Design",
+      "bild": "/assets/img/hannah.png"
+    }
   ],
   "inspiration": [
-    "/assets/img/insta/01.webp", "/assets/img/insta/02.webp", "/assets/img/insta/03.webp",
-    "/assets/img/insta/04.webp", "/assets/img/insta/05.webp", "/assets/img/insta/06.webp",
-    "/assets/img/insta/07.webp", "/assets/img/insta/08.webp", "/assets/img/insta/09.webp",
-    "/assets/img/insta/10.webp", "/assets/img/insta/11.webp", "/assets/img/insta/12.webp",
-    "/assets/img/insta/13.webp", "/assets/img/insta/14.webp", "/assets/img/insta/15.webp",
-    "/assets/img/insta/16.webp", "/assets/img/insta/17.webp", "/assets/img/insta/18.webp",
-    "/assets/img/insta/19.webp", "/assets/img/insta/20.webp", "/assets/img/insta/21.webp",
-    "/assets/img/insta/22.webp", "/assets/img/insta/23.webp", "/assets/img/insta/24.webp",
-    "/assets/img/insta/25.webp", "/assets/img/insta/26.webp"
+    "/assets/img/insta/01.webp",
+    "/assets/img/insta/02.webp",
+    "/assets/img/insta/03.webp",
+    "/assets/img/insta/04.webp",
+    "/assets/img/insta/05.webp",
+    "/assets/img/insta/06.webp",
+    "/assets/img/insta/07.webp",
+    "/assets/img/insta/08.webp",
+    "/assets/img/insta/09.webp",
+    "/assets/img/insta/10.webp",
+    "/assets/img/insta/11.webp",
+    "/assets/img/insta/12.webp",
+    "/assets/img/insta/13.webp",
+    "/assets/img/insta/14.webp",
+    "/assets/img/insta/15.webp",
+    "/assets/img/insta/16.webp",
+    "/assets/img/insta/17.webp",
+    "/assets/img/insta/18.webp",
+    "/assets/img/insta/19.webp",
+    "/assets/img/insta/20.webp",
+    "/assets/img/insta/21.webp",
+    "/assets/img/insta/22.webp",
+    "/assets/img/insta/23.webp",
+    "/assets/img/insta/24.webp",
+    "/assets/img/insta/25.webp",
+    "/assets/img/insta/26.webp"
   ],
   "kontakt": {
     "strasse": "Härtelstraße 27",
@@ -38,8 +63,17 @@
     "instagram": "spielereileipzig"
   },
   "oeffnungszeiten": [
-    { "tage": "Mo – Fr", "zeit": "10:00 – 18:00" },
-    { "tage": "Samstag", "zeit": "10:00 – 16:00" },
-    { "tage": "Sonntag", "zeit": "Geschlossen" }
+    {
+      "tage": "Mo – Fr",
+      "zeit": "10:00 – 18:00"
+    },
+    {
+      "tage": "Samstag",
+      "zeit": "10:00 – 18:00"
+    },
+    {
+      "tage": "Sonntag",
+      "zeit": "Geschlossen"
+    }
   ]
 }
