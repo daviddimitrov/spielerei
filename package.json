@@ -2,7 +2,7 @@
   "name": "spielerei",
   "version": "1.0.0",
   "scripts": {
-    "build": "eleventy",
+    "build": "eleventy && node scripts/optimize-images.js",
     "start": "eleventy --serve"
   },
   "repository": {
@@ -14,7 +14,8 @@
   },
   "homepage": "https://github.com/daviddimitrov/spielerei#readme",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8"
+    "@11ty/eleventy": "^3.1.8",
+    "sharp": "^0.35.6"
   },
   "private": true,
   "type": "module"

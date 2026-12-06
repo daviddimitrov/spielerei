@@ -9,6 +9,10 @@ concurrency:
   group: deploy
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -40,3 +44,19 @@ jobs:
             mirror --reverse --verbose --only-newer --exclude-glob .DS_Store _site/ public/;
             bye
           "
+
+      - name: Bei Fehler Issue anlegen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --assignee daviddimitrov \
+            --title "Deploy fehlgeschlagen ($(date +%d.%m.%Y))" \
+            --body "Der Deploy zu IONOS ist fehlgeschlagen.
+
+          Commit: ${COMMIT_MSG}
+          Log: ${RUN_URL}"
