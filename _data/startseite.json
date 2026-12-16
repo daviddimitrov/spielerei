@@ -64,6 +64,14 @@
   },
   "oeffnungszeiten": [
     {
+      "tage": "Do 24.12. (Heiligabend)",
+      "zeit": "10:00 - 13:00"
+    },
+    {
+      "tage": "Fr 25.12. - Sa 26.12.",
+      "zeit": "Geschlossen"
+    },
+    {
       "tage": "Mo – Fr",
       "zeit": "10:00 – 18:00"
     },
