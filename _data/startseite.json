@@ -9,6 +9,12 @@
   },
   "news": [
     {
+      "bild": "/assets/img/news-fachgeschaeft-des-monats.jpg",
+      "kategorie": "Das Fachmagazin „das spielzeug“ über die Spielerei",
+      "titel": "Fachgeschäft des Monats",
+      "text": "<p>Wir freuen uns sehr: Das Fachmagazin der Spielwarenbranche „das spielzeug“ hat die Spielerei als Fachgeschäft des Monats vorgestellt.</p><p>Im Porträt geht es um unseren Laden in der Härtelstraße, um Holzspielzeug, Puppen und Waldorf- und Montessori-Spielwaren, um unsere oft wechselnden Schaufenster und darum, worauf wir bei der Auswahl achten: langlebig, nachhaltig und fair hergestellt.</p><p>Den ganzen Bericht findet ihr auf <a href=\"https://www.dasspielzeug.de\" target=\"_blank\" rel=\"noopener\">www.dasspielzeug.de</a>.</p>"
+    },
+    {
       "bild": "/assets/img/news.png",
       "kategorie": "Nadelfilz-Kurse mit Filzfuchs in der Spielerei",
       "titel": "Tiere filzen",
